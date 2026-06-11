@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink-900: #121327;
+}
+
+html,
+body {
+  background: #ffffff;
+  color: var(--ink-900);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #ffc9dd;
+  color: #121327;
+}
+
+@layer base {
+  body {
+    font-feature-settings: "ss01", "cv11";
+    font-variant-ligatures: contextual;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-rose-600 px-6 py-3 text-sm font-medium text-white shadow-soft transition-all hover:bg-rose-700 hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-300/60 bg-white px-5 py-3 text-sm font-medium text-ink-900 transition-all hover:border-ink-900 hover:bg-ink-900 hover:text-white;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1 text-[11px] font-medium text-rose-700 ring-1 ring-rose-100;
+  }
+  .section-title {
+    @apply font-sans text-[28px] sm:text-4xl lg:text-[44px] leading-[1.1] tracking-tightest font-semibold text-ink-900;
+  }
+  .display {
+    @apply font-display italic font-normal;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] uppercase text-rose-600;
+  }
+  .card {
+    @apply rounded-2xl bg-white shadow-card ring-1 ring-ink-300/30;
+  }
+  .glass {
+    @apply rounded-2xl bg-white/85 backdrop-blur ring-1 ring-white/60 shadow-card;
+  }
+}
+
+/* Subtle decorative dots */
+.dot-grid {
+  background-image: radial-gradient(rgba(184, 52, 101, 0.16) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #ffc9dd;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: #fff5f8;
+}
